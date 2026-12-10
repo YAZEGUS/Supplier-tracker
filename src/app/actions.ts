@@ -44,3 +44,13 @@ export async function updateSupplier(id: string, i: { name: string; expected_day
 export async function deleteSupplier(id: string) {
   return run((c) => c.suppliers.delete(id));
 }
+
+export async function logArrivalsBulk(i: { date: string; items: { supplierId: string; time: string }[] }) {
+  return run(async (c) => {
+    for (const it of i.items) {
+      const at = zonedLocalToDate(`${i.date}T${it.time}`, c.tz);
+      if (isNaN(+at)) throw new Error("Некорректное время");
+      await c.arrivals.create({ supplier_id: it.supplierId, arrived_at: at.toISOString(), comment: null });
+    }
+  });
+}
