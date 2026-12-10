@@ -17,7 +17,7 @@ function LoginForm() {
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
     const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) { setError("Неверный email или пароль."); setBusy(false); return; }
+    if (error) { setError(`${error.message}${error.status ? ` (${error.status})` : ""}`); setBusy(false); return; }
     router.replace("/"); router.refresh();
   }
   return (
