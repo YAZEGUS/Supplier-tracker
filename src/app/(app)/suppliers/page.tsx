@@ -8,6 +8,7 @@ export default async function SuppliersPage() {
   return (
     <main className="flex flex-col gap-4">
       <h1 className="text-2xl font-bold">Поставщики</h1>
+      <Link href="/backfill" className="text-sm text-accent">Внести старые приезды</Link>
       <details className="rounded-xl bg-panel p-4">
         <summary className="cursor-pointer font-semibold text-accent">Добавить поставщика</summary>
         <div className="mt-4"><SupplierForm /></div>
